@@ -1,18 +1,18 @@
-{% set version = "0.3.4" %}
+{% set version = "0.4.0" %}
 {% set posix = 'm2-' if win else '' %}
 
 package:
   name: r-mcp
-  version: '{{ version|replace("-", "_") }}'
+  version: {{ version|replace("-", "_") }}
 
 source:
   url:
     - {{ cran_mirror }}/src/contrib/mcp_{{ version }}.tar.gz
     - {{ cran_mirror }}/src/contrib/Archive/mcp/mcp_{{ version }}.tar.gz
-  sha256: 074f86438e828b7deccf0f32a3e6d5229348bbe44509e407ab33514e4e8242ed
+  sha256: e02724e2689d3ab52b85e89919c51d05088f358ace12e40e2b56ec432a94d9af
 
 build:
-  number: 3
+  number: 0
   noarch: generic
   rpaths:
     - lib/R/lib/
@@ -27,39 +27,41 @@ requirements:
   host:
     - r-base
     - r-bayesplot >=1.7.0
+    - r-checkmate >=2.3.0
     - r-coda >=0.19.3
-    - r-dplyr >=1.0.0
-    - r-future >=1.16
+    - r-dplyr >=1.1.1
+    - r-future >=1.20.0
     - r-future.apply >=1.4
     - r-ggplot2 >=3.2.1
+    - r-lifecycle >=1.0.0
     - r-loo >=2.1.0
-    - r-magrittr >=1.5
+    - r-nlme
     - r-patchwork >=1.0.0
+    - r-posterior >=1.0.0
     - r-rjags >=4.9
-    - r-rlang >=0.4.1
+    - r-rlang >=1.0.0
     - r-stringr >=1.4.0
     - r-tibble >=2.1.3
-    - r-tidybayes >=3.0.0
     - r-tidyr >=1.0.0
-    - r-tidyselect >=0.2.5
   run:
     - r-base
     - r-bayesplot >=1.7.0
+    - r-checkmate >=2.3.0
     - r-coda >=0.19.3
-    - r-dplyr >=1.0.0
-    - r-future >=1.16
+    - r-dplyr >=1.1.1
+    - r-future >=1.20.0
     - r-future.apply >=1.4
     - r-ggplot2 >=3.2.1
+    - r-lifecycle >=1.0.0
     - r-loo >=2.1.0
-    - r-magrittr >=1.5
+    - r-nlme
     - r-patchwork >=1.0.0
+    - r-posterior >=1.0.0
     - r-rjags >=4.9
-    - r-rlang >=0.4.1
+    - r-rlang >=1.0.0
     - r-stringr >=1.4.0
     - r-tibble >=2.1.3
-    - r-tidybayes >=3.0.0
     - r-tidyr >=1.0.0
-    - r-tidyselect >=0.2.5
 
 test:
   commands:
